@@ -13,6 +13,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\WhatsAppNotificationController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\TopupPaymentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -42,6 +43,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/students/{student}', [StudentController::class, 'update'])->name('students.update');
         Route::delete('/students/{student}', [StudentController::class, 'destroy'])->name('students.destroy');
         Route::post('/students/{student}/topup', [StudentController::class, 'topup'])->name('students.topup');
+        Route::post('/students/{student}/topup-payment', [TopupPaymentController::class, 'create'])->name('students.topup-payment');
         Route::post('/students/{student}/regenerate-card', [StudentController::class, 'regenerateCard'])->name('students.regenerate-card');
         Route::post('/students/{student}/toggle-card', [StudentController::class, 'toggleCard'])->name('students.toggle-card');
         Route::get('/students/{student}/card', function (\App\Models\Student $student) {
@@ -59,6 +61,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
         Route::get('/whatsapp-notifications', [WhatsAppNotificationController::class, 'index'])->name('whatsapp-notifications.index');
         Route::post('/whatsapp-notifications/{notification}/retry', [WhatsAppNotificationController::class, 'retry'])->name('whatsapp-notifications.retry');
+        Route::get('/topup-payments/{topupPayment}', [TopupPaymentController::class, 'show'])->name('topup-payments.show');
     });
 
     Route::get('/pos', [PosController::class, 'index'])->name('pos.index');

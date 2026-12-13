@@ -105,6 +105,22 @@
                                     </div>
                                     <button class="btn btn-success" type="submit">Top Up</button>
                                 </form>
+                                <form method="POST" action="{{ route('students.topup-payment', $student) }}" class="inline topup-form" style="margin-top: 8px;">
+                                    @csrf
+                                    <div class="topup-amount">
+                                        <input type="number" name="amount" min="10000" step="1000" placeholder="Nominal VA" required>
+                                        <select name="bank" aria-label="Bank Virtual Account" required>
+                                            <option value="">Pilih bank VA</option>
+                                            <option value="bca">BCA</option>
+                                            <option value="bni">BNI</option>
+                                            <option value="bri">BRI</option>
+                                            <option value="mandiri">Mandiri</option>
+                                            <option value="permata">Permata</option>
+                                            <option value="cimb">CIMB</option>
+                                        </select>
+                                    </div>
+                                    <button class="btn btn-secondary" type="submit">Buat VA</button>
+                                </form>
                             </td>
                             <td>
                                 <a class="btn btn-secondary btn-small" href="{{ route('students.index', ['edit' => $student->id]) }}">Edit</a>

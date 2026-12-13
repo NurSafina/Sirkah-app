@@ -32,6 +32,26 @@ WHATSAPP_TEMPLATE_LANGUAGE=id
 
 Jika `WHATSAPP_TEMPLATE_NAME` kosong, aplikasi menggunakan pesan teks biasa untuk pengujian. Setelah mengubah `.env`, jalankan `php artisan optimize:clear`, restart server, lalu gunakan tombol `Kirim Ulang` pada menu Notifikasi WA.
 
+## Top-up Otomatis melalui Virtual Account
+
+Top-up otomatis dibuat oleh admin dari halaman data siswa. Admin memilih nominal dan bank, lalu aplikasi membuat Virtual Account Midtrans. Nomor VA diberikan kepada wali santri. Saldo baru bertambah setelah Midtrans mengirim webhook pembayaran yang valid.
+
+Tambahkan konfigurasi Sandbox berikut ke `.env`:
+
+```env
+MIDTRANS_SERVER_KEY=server_key_sandbox_dari_midtrans
+MIDTRANS_CLIENT_KEY=client_key_sandbox_dari_midtrans
+MIDTRANS_IS_PRODUCTION=false
+```
+
+Atur **Payment Notification URL** di dashboard Midtrans ke:
+
+```text
+https://domain-anda.com/api/payments/midtrans/notification
+```
+
+Saat aplikasi masih berjalan di localhost, webhook Midtrans tidak dapat mengakses `127.0.0.1`. Gunakan URL HTTPS dari hosting atau tunnel untuk pengujian. Setelah `.env` diubah, jalankan `php artisan optimize:clear`.
+
 ## Tabel Database
 
 | Tabel | Fungsi |
