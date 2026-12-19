@@ -14,11 +14,15 @@ use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\WhatsAppNotificationController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TopupPaymentController;
+use App\Http\Controllers\StudentBalanceController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return redirect('/login');
 });
+
+Route::get('/cek-saldo', [StudentBalanceController::class, 'index'])->name('student-balance.index');
+Route::post('/cek-saldo', [StudentBalanceController::class, 'check'])->name('student-balance.check');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

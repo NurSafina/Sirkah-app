@@ -50,6 +50,8 @@
         .success { border: 1px solid #b9dfc1; color: #236d43; background: #e8f7eb; }
         .forgot-link { display: block; margin-top: -4px; color: var(--green-light); font-size: 12px; font-weight: 700; text-align: right; text-decoration: none; }
         .login-note { margin: 25px 0 0; color: #9aa69f; font-size: 11px; text-align: center; }
+        .balance-link { display: block; margin-top: 14px; color: var(--green-light); font-size: 13px; font-weight: 700; text-align: center; text-decoration: none; }
+        .balance-link:hover { text-decoration: underline; }
         @media (max-width: 720px) { .login-wrap { display: block; } .welcome-panel { min-height: 290px; padding: 26px 22px; } .welcome-copy { margin: 42px 0 0; } .welcome-copy h1 { margin: 10px 0; font-size: 34px; } .welcome-copy p { font-size: 13px; line-height: 1.5; } .feature-row { display: none; } .login-side { min-height: calc(100vh - 290px); padding: 38px 22px; } }
     </style>
 </head>
@@ -101,6 +103,7 @@
 
                     <button type="submit">Masuk ke dashboard <span class="arrow">→</span></button>
                 </form>
+                <a class="balance-link" href="{{ route('student-balance.index') }}">Cek saldo santri tanpa login</a>
             </div>
         </main>
     </div>
