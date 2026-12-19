@@ -12,7 +12,7 @@ class TopupPayment extends Model
     protected $fillable = [
         'student_id', 'order_id', 'amount', 'payment_provider',
         'payment_method', 'virtual_account', 'status', 'expired_at',
-        'paid_at', 'provider_response',
+        'paid_at', 'provider_response', 'error_message',
     ];
 
     protected $casts = [

@@ -57,6 +57,34 @@ class SirkahCoreFlowTest extends TestCase
         $this->assertDatabaseCount('transactions', 0);
     }
 
+    public function test_daily_spending_is_limited_to_ten_thousand(): void
+    {
+        $cashier = User::factory()->create(['role' => 'cashier', 'username' => 'kasir-flow-limit']);
+        $student = Student::create([
+            'student_number' => 'S-2003', 'name' => 'Limit Santri', 'classroom' => 'A',
+            'card_token' => 'card-test-2003', 'card_status' => 'active', 'status' => 'active',
+            'balance' => 20000, 'daily_limit' => 10000,
+        ]);
+        $product = Product::create([
+            'sku' => 'TEST-004', 'name' => 'Produk Limit', 'category' => 'Uji', 'unit' => 'pcs',
+            'price' => 7000, 'cost_price' => 3000, 'stock' => 10, 'minimum_stock' => 1,
+            'is_active' => true,
+        ]);
+        Transaction::create([
+            'student_id' => $student->id, 'user_id' => $cashier->id,
+            'transaction_code' => 'TRX-TEST-LIMIT', 'total' => 7000,
+            'payment_type' => 'saldo', 'status' => 'completed',
+        ]);
+
+        $this->actingAs($cashier)->post('/pos/checkout', [
+            'student_id' => $student->id,
+            'items' => [$product->id => 1],
+        ])->assertStatus(422);
+
+        $this->assertSame(20000.0, (float) $student->fresh()->balance);
+        $this->assertDatabaseCount('transactions', 1);
+    }
+
     public function test_cashier_can_change_products_but_cannot_cancel_transactions(): void
     {
         $cashier = User::factory()->create(['role' => 'cashier', 'username' => 'kasir-flow-3']);

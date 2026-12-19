@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Storage;
 use App\Models\WhatsAppNotification;
 use App\Jobs\SendWhatsAppNotification;
 use App\Support\PhoneNumber;
+use Illuminate\Validation\ValidationException;
 
 class StudentController extends Controller
 {
@@ -36,7 +37,7 @@ class StudentController extends Controller
             'photo' => ['nullable', 'image', 'max:2048'],
             'classroom' => ['required', 'string', 'max:255'],
             'status' => ['required', 'in:active,inactive'],
-            'daily_limit' => ['required', 'numeric', 'min:0'],
+            'daily_limit' => ['required', 'numeric', 'in:10000'],
             'notes' => ['nullable', 'string'],
         ]);
 
@@ -64,7 +65,7 @@ class StudentController extends Controller
             'photo' => ['nullable', 'image', 'max:2048'],
             'classroom' => ['required', 'string', 'max:255'],
             'status' => ['required', 'in:active,inactive'],
-            'daily_limit' => ['required', 'numeric', 'min:0'],
+            'daily_limit' => ['required', 'numeric', 'in:10000'],
             'notes' => ['nullable', 'string'],
         ]);
 
@@ -118,6 +119,12 @@ class StudentController extends Controller
         DB::transaction(function () use ($student, $amount, $referenceNumber, $description) {
             $student = Student::whereKey($student->id)->lockForUpdate()->firstOrFail();
             $before = (float) $student->balance;
+            $maximumBalance = (float) config('services.sirkah.card_max_balance', 100000);
+            if ($before + $amount > $maximumBalance) {
+                throw ValidationException::withMessages([
+                    'amount' => 'Top-up ditolak. Saldo maksimal kartu adalah Rp ' . number_format($maximumBalance, 0, ',', '.') . '.',
+                ]);
+            }
             $student->increment('balance', $amount);
 
             BalanceMutation::create([

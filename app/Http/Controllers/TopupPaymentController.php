@@ -33,6 +33,9 @@ class TopupPaymentController extends Controller
 
         $orderId = 'TOPUP-' . now()->format('YmdHis') . '-' . Str::upper(Str::random(5));
         $amount = (int) $data['amount'];
+        if ((float) $student->balance + $amount > (float) config('services.sirkah.card_max_balance', 100000)) {
+            return back()->withErrors(['amount' => 'Top-up ditolak karena saldo kartu akan melebihi Rp100.000.']);
+        }
         $payment = TopupPayment::create([
             'student_id' => $student->id,
             'order_id' => $orderId,
@@ -133,6 +136,15 @@ class TopupPaymentController extends Controller
 
             $student = Student::whereKey($payment->student_id)->lockForUpdate()->firstOrFail();
             $before = (float) $student->balance;
+            $maximumBalance = (float) config('services.sirkah.card_max_balance', 100000);
+            if ($before + (float) $payment->amount > $maximumBalance) {
+                $payment->update([
+                    'status' => 'failed',
+                    'error_message' => 'Saldo kartu akan melebihi batas maksimal Rp ' . number_format($maximumBalance, 0, ',', '.') . '.',
+                    'provider_response' => $payload,
+                ]);
+                return;
+            }
             $student->increment('balance', $payment->amount);
 
             BalanceMutation::create([

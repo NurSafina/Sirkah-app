@@ -38,8 +38,8 @@
                     <option value="inactive" @selected(old('status', $editingStudent?->status) === 'inactive')>Nonaktif</option>
                 </select>
 
-                <label>Limit Jajan Harian (0 = tanpa limit)</label>
-                <input type="number" name="daily_limit" value="{{ old('daily_limit', $editingStudent?->daily_limit ?? 0) }}" min="0" step="1000" required>
+                <label>Limit Jajan Harian</label>
+                <input type="number" name="daily_limit" value="10000" min="10000" max="10000" readonly required>
 
                 <label>Catatan</label>
                 <textarea name="notes" rows="3">{{ old('notes', $editingStudent?->notes) }}</textarea>

@@ -45,4 +45,9 @@ return [
         'is_production' => env('MIDTRANS_IS_PRODUCTION', false),
     ],
 
+    'sirkah' => [
+        'card_max_balance' => (float) env('SIRKAH_CARD_MAX_BALANCE', 100000),
+        'daily_spending_limit' => (float) env('SIRKAH_DAILY_SPENDING_LIMIT', 10000),
+    ],
+
 ];

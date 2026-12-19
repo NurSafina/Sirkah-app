@@ -79,15 +79,14 @@ class PosController extends Controller
                 abort(422, 'Saldo siswa tidak mencukupi untuk transaksi ini.');
             }
 
-            if ((float) $student->daily_limit > 0) {
-                $spentToday = (float) $student->transactions()
-                    ->whereDate('created_at', today())
-                    ->where('status', 'completed')
-                    ->sum('total');
+            $dailyLimit = (float) config('services.sirkah.daily_spending_limit', 10000);
+            $spentToday = (float) $student->transactions()
+                ->whereDate('created_at', today())
+                ->where('status', 'completed')
+                ->sum('total');
 
-                if ($spentToday + $grandTotal > (float) $student->daily_limit) {
-                    abort(422, 'Transaksi melebihi limit jajan harian siswa.');
-                }
+            if ($spentToday + $grandTotal > $dailyLimit) {
+                abort(422, 'Transaksi melebihi limit jajan harian Rp ' . number_format($dailyLimit, 0, ',', '.') . '.');
             }
 
             $transaction = Transaction::create([
